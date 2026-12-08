@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Island API Test</string>
+    <string name="panel_title">Islands de test</string>
+    <string name="panel_subtitle">Chaque scénario pilote Andronomic Island via l\u2019API SHOW_ISLAND (broadcast).</string>
+    <string name="status_ready">✅ Andronomic Island détectée — lance un scénario ci-dessous.</string>
+    <string name="status_island_missing">⚠️ Andronomic Island n\u2019est pas installée : les émissions ne s\u2019afficheront pas.</string>
+    <string name="stop_all">Tout arrêter</string>
+    <string name="action_start">Lancer</string>
+    <string name="action_battery">Désactiver l\'optimisation de batterie (requis pour les mises à jour en arrière-plan)</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Reprendre</string>
+    <string name="action_stop">Arrêter</string>
+    <string name="toast_island_missing">Andronomic Island n\u2019est pas installée sur cet appareil.</string>
+    <string name="toast_all_stopped">Toutes les Islands de test ont été arrêtées.</string>
+
+    <plurals name="status_active">
+        <item quantity="one">%d scénario actif</item>
+        <item quantity="other">%d scénarios actifs</item>
+    </plurals>
+</resources>
