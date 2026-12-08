@@ -17,7 +17,8 @@ import fr.marcnunes.islandtest.api.IslandApi
  * Démontre la vue étendue de l'API v2 : titre/texte détaillés, boutons
  * d'action (« Avancer », « Terminer ») avec retour broadcast, et éléments
  * décoratifs (rond, rectangle, étoile). Swipe ⬇️ sur l'îlot compact pour
- * ouvrir la vue étendue, ⬆️ pour revenir.
+ * ouvrir la vue étendue, ⬆️ pour revenir. Le scénario se met en attente sur
+ * « En approche » : la grande île reste affichée pour tester les boutons.
  */
 class DeliveryScenario(context: Context) : Scenario(context, "📦 Livraison") {
     override val sessionId: String? = "delivery"
@@ -42,7 +43,7 @@ class DeliveryScenario(context: Context) : Scenario(context, "📦 Livraison") {
     }
 
     override fun onTick(currentTick: Int) {
-        advance()
+        if (phaseIndex < 2) advance()
     }
 
     override fun onStop() {
