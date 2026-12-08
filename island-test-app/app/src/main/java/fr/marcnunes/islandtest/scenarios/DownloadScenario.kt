@@ -10,6 +10,8 @@ import java.util.Locale
  * (extra `progress`) et les mises à jour fluides en place (500 ms).
  */
 class DownloadScenario(context: Context) : Scenario(context, "⬇️ Téléchargement") {
+    override val sessionId: String? = "download"
+
 
     override val tickIntervalMs: Long = 500L
     override val pausable: Boolean = true

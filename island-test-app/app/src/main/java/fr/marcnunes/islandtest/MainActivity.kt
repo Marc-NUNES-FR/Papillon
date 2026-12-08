@@ -35,7 +35,34 @@ class MainActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.toast_all_stopped, Toast.LENGTH_SHORT).show()
         }
 
+        addBatteryButton()
         manager.scenarios.forEach { buildRow(it) }
+    }
+
+    private fun addBatteryButton() {
+        val power = getSystemService(POWER_SERVICE) as android.os.PowerManager
+        if (power.isIgnoringBatteryOptimizations(packageName)) return
+        val button = Button(this).apply {
+            text = getString(R.string.action_battery)
+            isAllCaps = false
+            setOnClickListener {
+                runCatching {
+                    startActivity(
+                        android.content.Intent(
+                            android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                            android.net.Uri.parse("package:$packageName")
+                        )
+                    )
+                }
+            }
+        }
+        rowsLayout.addView(
+            button,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(12) }
+        )
     }
 
     private fun buildRow(scenario: Scenario) {

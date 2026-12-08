@@ -9,6 +9,8 @@ import java.util.Locale
  * minute, état final "Terminé" et fermeture automatique.
  */
 class TimerScenario(context: Context) : Scenario(context, "⏱ Minuteur") {
+    override val sessionId: String? = "timer"
+
 
     override val tickIntervalMs: Long = 1_000L
     override val pausable: Boolean = true

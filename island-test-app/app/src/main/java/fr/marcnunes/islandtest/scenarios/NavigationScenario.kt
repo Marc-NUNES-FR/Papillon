@@ -11,6 +11,7 @@ class NavigationScenario(
     context: Context,
     initialRemainingMeters: Int = 4_200
 ) : Scenario(context, "🧭 Navigation") {
+    override val sessionId: String? = "nav"
 
     private val maneuvers = listOf(
         "Tournez à droite",

@@ -9,6 +9,8 @@ import fr.marcnunes.islandtest.Scenario
  * bascule de contenu lors d'un point.
  */
 class SportsScenario(context: Context) : Scenario(context, "⚽ Score live") {
+    override val sessionId: String? = "sports"
+
 
     private val latestPlays = listOf(
         "Frappe de LOUISON captée",

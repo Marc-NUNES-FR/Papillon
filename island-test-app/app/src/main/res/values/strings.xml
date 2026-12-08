@@ -7,6 +7,7 @@
     <string name="status_island_missing">⚠️ Andronomic Island n\u2019est pas installée : les émissions ne s\u2019afficheront pas.</string>
     <string name="stop_all">Tout arrêter</string>
     <string name="action_start">Lancer</string>
+    <string name="action_battery">Désactiver l\'optimisation de batterie (requis pour les mises à jour en arrière-plan)</string>
     <string name="action_pause">Pause</string>
     <string name="action_resume">Reprendre</string>
     <string name="action_stop">Arrêter</string>

@@ -9,6 +9,8 @@ import java.util.Locale
  * pause / reprise / arrêt propre.
  */
 class VoiceSessionScenario(context: Context) : Scenario(context, "🎙 Enregistrement") {
+    override val sessionId: String? = "voice"
+
 
     override val tickIntervalMs: Long = 1_000L
     override val pausable: Boolean = true

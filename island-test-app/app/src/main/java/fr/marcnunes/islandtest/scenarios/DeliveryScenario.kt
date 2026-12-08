@@ -9,6 +9,8 @@ import fr.marcnunes.islandtest.Scenario
  * visible à chaque étape.
  */
 class DeliveryScenario(context: Context) : Scenario(context, "📦 Livraison") {
+    override val sessionId: String? = "delivery"
+
 
     private val phases = listOf(
         "Acceptée" to "Le restaurant prépare votre commande",

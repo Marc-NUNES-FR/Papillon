@@ -8,11 +8,9 @@ import fr.marcnunes.islandtest.api.IslandApi
 /**
  * Scénario de test pilotant l'Island via des broadcasts périodiques.
  *
- * L'API d'Andronomic Island ne propose pas de session persistante ni de mise
- * à jour en place : chaque [IslandApi.show] crée un affichage transitoire.
- * Un scénario émet donc un nouvel affichage à chaque tick, avec une durée
- * légèrement supérieure à l'intervalle, ce qui donne visuellement une
- * pilule qui "vit" pendant toute la durée du scénario.
+ * Chaque scénario pousse sur une session nommée ([sessionId]) : l'îlot est
+ * mis à jour en place à chaque tick, sans voler le focus si l'utilisateur
+ * regarde une autre session (navigable au swipe gauche/droite).
  */
 abstract class Scenario(
     protected val context: Context,
@@ -36,6 +34,9 @@ abstract class Scenario(
 
     /** Indique si le scénario supporte Pause / Reprendre. */
     open val pausable: Boolean = false
+
+    /** Session API nommée : les ticks mettent à jour le même îlot en place. */
+    protected open val sessionId: String? = null
 
     /** Actions supplémentaires exposées dans le panneau de contrôle. */
     open val actions: List<Pair<String, () -> Unit>> = emptyList()
@@ -95,7 +96,7 @@ abstract class Scenario(
         durationMs: Long = pushDurationMs,
         progress: Int = -1
     ): Boolean =
-        IslandApi.show(context, title, text, durationMs, progress)
+        IslandApi.show(context, title, text, durationMs, progress, sessionId)
 
     protected abstract fun onStart()
 

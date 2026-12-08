@@ -3,6 +3,13 @@
 Suite d'Islands de test pour **[Andronomic Island](https://github.com/Marc-NUNES-FR/Andonamic-island)**
 (PR #1) : une app Android (Kotlin + XML) qui exerce l'API `SHOW_ISLAND`
 à travers 8 scénarios réalistes, pilotables depuis un panneau de contrôle.
+Chaque scénario pousse sur une **session nommée** : les mises à jour se font
+en place, sans voler le focus d'une autre île (navigables au swipe).
+
+> 💡 Android peut geler l'app en arrière-plan et stopper les broadcasts :
+> acceptez la demande **« Désactiver l'optimisation de batterie »** affichée
+> en haut du panneau (ou Réglages → Batterie → Optimisation → Ignorer pour
+> cette app).
 
 ## 🚀 Prérequis
 
@@ -45,6 +52,10 @@ assumées dans les scénarios :
   broadcast, la pilule se met à jour sans rejouer l'animation d'apparition —
   crossfade du texte + ressort de largeur. Un scénario « vivant » reste émulé
   en ré-émettant à chaque tick (durée légèrement supérieure à l'intervalle).
+- **Sessions nommées (depuis PR #1)** : extra `session` — chaque scénario
+  possède son îlot identifié, mis à jour en place ; le scénario 🔀
+  Multi-sessions valide la cohabitation de 3 sessions simultanées et la
+  navigation au swipe.
 - **Barre de progression (depuis PR #1)** : extra `progress` (0–100) affiché
   dans la pilule ; exercé par le scénario ⬇️ Téléchargement.
 - **Durée bornée 1–60 s** : pour les affichages persistants, l'app ré-émet
