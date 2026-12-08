@@ -89,8 +89,13 @@ abstract class Scenario(
         }
     }
 
-    protected fun push(title: String, text: String, durationMs: Long = pushDurationMs): Boolean =
-        IslandApi.show(context, title, text, durationMs)
+    protected fun push(
+        title: String,
+        text: String,
+        durationMs: Long = pushDurationMs,
+        progress: Int = -1
+    ): Boolean =
+        IslandApi.show(context, title, text, durationMs, progress)
 
     protected abstract fun onStart()
 

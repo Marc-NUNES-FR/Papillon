@@ -6,7 +6,8 @@ import java.util.Locale
 
 /**
  * Téléchargement (style Safari / AirDrop) : progression continue 0 -> 100 %,
- * pause / reprise, fin propre. Le pourcentage est condensé dans la pilule.
+ * pause / reprise, fin propre. Exerce la barre de progression de l'API
+ * (extra `progress`) et les mises à jour fluides en place (500 ms).
  */
 class DownloadScenario(context: Context) : Scenario(context, "⬇️ Téléchargement") {
 
@@ -16,7 +17,7 @@ class DownloadScenario(context: Context) : Scenario(context, "⬇️ Télécharg
     private var percent = 0
 
     override fun onStart() {
-        push("⬇️ rapport-annual.pdf", "0 % · démarrage…")
+        push("⬇️ rapport-annual.pdf", "0 % · démarrage…", progress = 0)
     }
 
     override fun onTick(currentTick: Int) {
@@ -26,7 +27,7 @@ class DownloadScenario(context: Context) : Scenario(context, "⬇️ Télécharg
             return
         }
         val speed = String.format(Locale.FRANCE, "%.1f", 2.4 - percent / 100.0)
-        push("⬇️ rapport-annual.pdf", "$percent % · $speed Mo/s")
+        push("⬇️ rapport-annual.pdf", "$percent % · $speed Mo/s", progress = percent)
     }
 
     override fun onPause() {

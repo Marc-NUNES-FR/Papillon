@@ -19,7 +19,7 @@ Suite d'Islands de test pour **[Andronomic Island](https://github.com/Marc-NUNES
 | 🧭 Navigation | Mises à jour périodiques, contenu condensé (manœuvre + distance + ETA), fin propre (`🏁 Arrivée`) | 2 s |
 | 📦 Livraison | Transitions d'états (`Acceptée → En préparation → En approche → Livrée`), étape finale distincte | 5 s |
 | ⚽ Score live | Événement marquant déclenché manuellement (`But !`), contenu qui bascule, fin à la 90e | 2 s |
-| ⬇️ Téléchargement | Mises à jour rapides (0 → 100 %), Pause / Reprendre, état final | 0,5 s |
+| ⬇️ Téléchargement | Mises à jour rapides (0 → 100 %) avec **barre de progression** (extra `progress`), Pause / Reprendre, état final | 0,5 s |
 | 🎙 Enregistrement | Chronomètre 1 s, Pause / Reprendre, arrêt propre avec résumé | 1 s |
 | 🌧 Alerte météo | Disparition **automatique** via `duration_ms` (8 s), sans nettoyage | unique |
 | ⏱ Minuteur | Décompte temps réel, action `+1 min`, état final `✅ Terminé` | 1 s |
@@ -41,11 +41,12 @@ assumées dans les scénarios :
 - **Pas d'état Minimal ni de multi-sessions** côté API : chaque broadcast
   crée son propre affichage transitoire. Le scénario multi-sessions sert
   justement à observer comment l'overlay encaisse des émissions rapprochées.
-- **Pas de mise à jour en place** : un scénario « vivant » est émulé en
-  ré-émettant un broadcast à chaque tick (durée d'affichage légèrement
-  supérieure à l'intervalle).
-- **Pas d'anneau/barre de progression** : la progression passe par du texte
-  condensé (`42 % · 2,1 Mo/s`).
+- **Mise à jour en place (depuis PR #1)** : quand la même app ré-émet un
+  broadcast, la pilule se met à jour sans rejouer l'animation d'apparition —
+  crossfade du texte + ressort de largeur. Un scénario « vivant » reste émulé
+  en ré-émettant à chaque tick (durée légèrement supérieure à l'intervalle).
+- **Barre de progression (depuis PR #1)** : extra `progress` (0–100) affiché
+  dans la pilule ; exercé par le scénario ⬇️ Téléchargement.
 - **Durée bornée 1–60 s** : pour les affichages persistants, l'app ré-émet
   périodiquement (voir scénario météo pour une disparition purement
   temporelle).
