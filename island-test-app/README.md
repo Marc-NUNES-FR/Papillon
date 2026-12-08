@@ -58,6 +58,17 @@ assumées dans les scénarios :
   navigation au swipe.
 - **Barre de progression (depuis PR #1)** : extra `progress` (0–100) affiché
   dans la pilule ; exercé par le scénario ⬇️ Téléchargement.
+- **Vue étendue (API v2)** : extras `expanded_title`, `expanded_text`,
+  `actions`, `elements`, `icon` — exercés par le scénario 📦 Livraison.
+  Sur l'îlot compact : **swipe ⬇️** pour ouvrir la vue étendue, **swipe ⬆️**
+  pour revenir. Dans la vue étendue, seuls les boutons déclarés sont
+  cliquables ; « Avancer » force l'étape suivante et « Terminer » clôture,
+  via un broadcast `ISLAND_ACTION` renvoyé vers l'app (écouté avec
+  `IslandApi.registerActionListener`). Les éléments décoratifs (rond,
+  rectangle, étoile) sont passés avec `IslandApi.ElementSpec(...)`.
+  Côté Andronomic Island, un interrupteur « Open API islands expanded by
+  default » permet aux nouvelles sessions étendables d'apparaître
+  directement en grand.
 - **Durée bornée 1–60 s** : pour les affichages persistants, l'app ré-émet
   périodiquement (voir scénario météo pour une disparition purement
   temporelle).

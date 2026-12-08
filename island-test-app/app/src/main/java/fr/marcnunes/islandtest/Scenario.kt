@@ -94,9 +94,24 @@ abstract class Scenario(
         title: String,
         text: String,
         durationMs: Long = pushDurationMs,
-        progress: Int = -1
+        progress: Int = -1,
+        expandedTitle: String? = null,
+        expandedText: String? = null,
+        actions: List<String> = emptyList(),
+        elements: List<IslandApi.ElementSpec> = emptyList()
     ): Boolean =
-        IslandApi.show(context, title, text, durationMs, progress, sessionId)
+        IslandApi.show(
+            context,
+            title,
+            text,
+            durationMs,
+            progress,
+            sessionId,
+            expandedTitle = expandedTitle,
+            expandedText = expandedText,
+            actions = actions,
+            elements = elements
+        )
 
     protected abstract fun onStart()
 
