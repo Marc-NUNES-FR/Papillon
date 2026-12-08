@@ -3,6 +3,7 @@ package fr.marcnunes.islandtest
 import android.content.Context
 import fr.marcnunes.islandtest.scenarios.DeliveryScenario
 import fr.marcnunes.islandtest.scenarios.DownloadScenario
+import fr.marcnunes.islandtest.scenarios.FlightScenario
 import fr.marcnunes.islandtest.scenarios.MultiSessionScenario
 import fr.marcnunes.islandtest.scenarios.NavigationScenario
 import fr.marcnunes.islandtest.scenarios.SportsScenario
@@ -15,6 +16,7 @@ class ScenarioManager(context: Context) {
     val scenarios: List<Scenario> = listOf(
         NavigationScenario(context),
         DeliveryScenario(context),
+        FlightScenario(context),
         SportsScenario(context),
         DownloadScenario(context),
         VoiceSessionScenario(context),

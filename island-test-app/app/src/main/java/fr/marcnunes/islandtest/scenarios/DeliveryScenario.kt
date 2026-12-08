@@ -2,7 +2,6 @@ package fr.marcnunes.islandtest.scenarios
 
 import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -10,25 +9,24 @@ import fr.marcnunes.islandtest.Scenario
 import fr.marcnunes.islandtest.api.IslandApi
 
 /**
- * Livraison / commande (style Uber Eats) : transitions d'états successifs
- * (Acceptée -> En préparation -> En approche -> Livrée) avec mise à jour
- * visible à chaque étape.
+ * Livraison de repas, style Uber Eats : « Commande dans X min » avec décompte,
+ * détail de la commande, étapes de progression (préparation / prise en charge /
+ * approche / livrée) et barre de progression.
  *
- * Démontre la vue étendue de l'API v2 : titre/texte détaillés, boutons
- * d'action (« Avancer », « Terminer ») avec retour broadcast, et éléments
- * décoratifs (rond, rectangle, étoile). Swipe ⬇️ sur l'îlot compact pour
- * ouvrir la vue étendue, ⬆️ pour revenir. Le scénario se met en attente sur
- * « En approche » : la grande île reste affichée pour tester les boutons.
+ * Vue étendue (API v2) : boutons « Avancer » et « Terminer » avec retour
+ * broadcast. Le scénario se met en attente sur « En approche » pour laisser
+ * tester la grande île. Swipe ⬇️ / ⬆️ pour basculer.
  */
 class DeliveryScenario(context: Context) : Scenario(context, "📦 Livraison") {
     override val sessionId: String? = "delivery"
 
+    private data class Phase(val status: String, val detail: String, val minutesLeft: Int, val progress: Int)
 
     private val phases = listOf(
-        "Acceptée" to "Le restaurant prépare votre commande",
-        "En préparation" to "2 articles · prêt dans ~4 min",
-        "En approche" to "Le livreur arrive · 400 m restants",
-        "Livrée" to "Bonne dégustation !"
+        Phase("Acceptée", "Le restaurant prépare votre commande", 8, 15),
+        Phase("En préparation", "1x Salade César · prêt dans ~4 min", 6, 40),
+        Phase("En approche", "Le livreur arrive · 400 m restants", 2, 80),
+        Phase("Livrée", "Bonne dégustation !", 0, 100)
     )
 
     private var phaseIndex = -1
@@ -81,18 +79,18 @@ class DeliveryScenario(context: Context) : Scenario(context, "📦 Livraison") {
 
     private fun advance() {
         phaseIndex = (phaseIndex + 1).coerceAtMost(phases.lastIndex)
-        val (status, detail) = phases[phaseIndex]
-        val title = if (status == "Livrée") "✅ Livrée" else "📦 $status"
-        val finished = status == "Livrée"
+        val phase = phases[phaseIndex]
+        val finished = phaseIndex == phases.lastIndex
         push(
-            title = title,
-            text = detail,
-            expandedTitle = "Commande Uber Eats",
-            expandedText = "Statut : $status\n$detail",
+            title = if (finished) "✅ Commande livrée" else "🛵 Commande dans ${phase.minutesLeft} min",
+            text = if (finished) "Bonne dégustation !" else "1x Salade César · ${phase.status}",
+            progress = phase.progress,
+            expandedTitle = "🛵 Commande dans ${phase.minutesLeft} min",
+            expandedText = "1x Salade César\nÉtape : ${phase.status}\n${phase.detail}",
             actions = if (finished) emptyList() else listOf("Avancer", "Terminer"),
             elements = listOf(
-                IslandApi.ElementSpec(IslandApi.IslandShape.CIRCLE, 0xFF4CAF50.toInt(), 14f),
-                IslandApi.ElementSpec(IslandApi.IslandShape.RECTANGLE, 0xFF2196F3.toInt(), 40f, 10f),
+                IslandApi.ElementSpec(IslandApi.IslandShape.CIRCLE, 0xFF06C167.toInt(), 14f),
+                IslandApi.ElementSpec(IslandApi.IslandShape.RECTANGLE, 0xFFFFFFFF.toInt(), 34f, 8f),
                 IslandApi.ElementSpec(IslandApi.IslandShape.STAR, 0xFFFFC107.toInt(), 18f)
             )
         )

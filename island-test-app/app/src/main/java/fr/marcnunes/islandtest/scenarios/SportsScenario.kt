@@ -9,17 +9,15 @@ import fr.marcnunes.islandtest.Scenario
 import fr.marcnunes.islandtest.api.IslandApi
 
 /**
- * Score sportif en direct (style Apple Sports) : score concis + minute dans
- * la pilule, dernier fait de jeu, événement marquant déclenchable (But !),
- * bascule de contenu lors d'un point.
+ * Score sportif en direct, style Apple Sports : score compact avec abréviations
+ * d'équipes et chrono qui tourne, vue étendue avec noms complets, stade,
+ * dernier fait de jeu et événement marquant déclenchable (But !).
  *
- * Vue étendue (API v2) : score détaillé, dernier fait de jeu, boutons
- * « ⚽ But » (égalisation immédiate) et « 🏁 Fin du match », éléments
+ * Vue étendue (API v2) : boutons « ⚽ But » et « 🏁 Fin du match », éléments
  * décoratifs aux couleurs des deux équipes. Swipe ⬇️ / ⬆️ pour basculer.
  */
 class SportsScenario(context: Context) : Scenario(context, "⚽ Score live") {
     override val sessionId: String? = "sports"
-
 
     private val latestPlays = listOf(
         "Frappe de LOUISON captée",
@@ -30,7 +28,7 @@ class SportsScenario(context: Context) : Scenario(context, "⚽ Score live") {
 
     private var scoreHome = 1
     private var scoreAway = 2
-    private var minute = 68
+    private var matchSeconds = 38 * 60 + 52
     private var lastPlay = latestPlays.first()
     private var actionReceiver: BroadcastReceiver? = null
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -47,8 +45,8 @@ class SportsScenario(context: Context) : Scenario(context, "⚽ Score live") {
     }
 
     override fun onTick(currentTick: Int) {
-        minute++
-        if (minute >= 90) {
+        matchSeconds += 2
+        if (matchSeconds >= 90 * 60) {
             stop("🏁 Match terminé", "Score final $scoreHome - $scoreAway")
             return
         }
@@ -92,19 +90,25 @@ class SportsScenario(context: Context) : Scenario(context, "⚽ Score live") {
         pushState(highlight = "BUT de LOUISON ! ÉGALISATION")
     }
 
+    private fun clock(): String {
+        val m = matchSeconds / 60
+        val s = matchSeconds % 60
+        return "%d:%02d".format(m, s)
+    }
+
     private fun pushState(highlight: String? = null) {
         push(
-            title = "⚽ OL $scoreHome - $scoreAway PSG",
-            text = "$minute' · ${highlight ?: lastPlay}",
-            expandedTitle = "⚽ OL — PSG · Ligue 1, en direct",
-            expandedText = "Score : $scoreHome - $scoreAway ($minute')\n" +
-                "Dernier fait de jeu : ${highlight ?: lastPlay}",
+            title = "⚽ CIN $scoreHome - $scoreAway NYC",
+            text = "$clock() · ${highlight ?: lastPlay}",
+            expandedTitle = "⚽ FC Cincinnati — New York City FC",
+            expandedText = "MLS · TQL Stadium\nScore : $scoreHome - $scoreAway · $clock()\n" +
+                "${highlight ?: lastPlay}",
             actions = listOf("⚽ But", "🏁 Fin du match"),
             elements = listOf(
-                IslandApi.ElementSpec(IslandApi.IslandShape.CIRCLE, 0xFF1D4ED8.toInt(), 14f),
-                IslandApi.ElementSpec(IslandApi.IslandShape.RECTANGLE, 0xFFFFFFFF.toInt(), 34f, 8f),
-                IslandApi.ElementSpec(IslandApi.IslandShape.CIRCLE, 0xFFDC2626.toInt(), 14f),
-                IslandApi.ElementSpec(IslandApi.IslandShape.STAR, 0xFFFFC107.toInt(), 18f)
+                IslandApi.ElementSpec(IslandApi.IslandShape.CIRCLE, 0xFFFE5000.toInt(), 14f),
+                IslandApi.ElementSpec(IslandApi.IslandShape.CIRCLE, 0xFF003DA5.toInt(), 14f),
+                IslandApi.ElementSpec(IslandApi.IslandShape.CIRCLE, 0xFF6CACE4.toInt(), 14f),
+                IslandApi.ElementSpec(IslandApi.IslandShape.CIRCLE, 0xFF11294B.toInt(), 14f)
             )
         )
     }
