@@ -99,9 +99,9 @@ class SportsScenario(context: Context) : Scenario(context, "⚽ Score live") {
     private fun pushState(highlight: String? = null) {
         push(
             title = "⚽ CIN $scoreHome - $scoreAway NYC",
-            text = "$clock() · ${highlight ?: lastPlay}",
+            text = "${clock()} · ${highlight ?: lastPlay}",
             expandedTitle = "⚽ FC Cincinnati — New York City FC",
-            expandedText = "MLS · TQL Stadium\nScore : $scoreHome - $scoreAway · $clock()\n" +
+            expandedText = "MLS · TQL Stadium\nScore : $scoreHome - $scoreAway · ${clock()}\n" +
                 "${highlight ?: lastPlay}",
             actions = listOf("⚽ But", "🏁 Fin du match"),
             elements = listOf(
